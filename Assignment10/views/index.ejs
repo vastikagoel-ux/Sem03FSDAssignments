@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>StreakUp - Home</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <nav>
+    <div><strong>StreakUp</strong></div>
+    <div>
+      <a href="/">Home</a>
+      <a href="/tracker">Tracker</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/about">About</a>
+      <% if (user) { %> <a href="/logout">Logout (<%= user %>)</a> <% } else { %> <a href="/login">Login</a> <% } %>
+    </div>
+  </nav>
+  <div class="container hero">
+    <h1>Build Habits That Stick</h1>
+    <p>Track daily & weekly goals, maintain streaks, and visualize your progress across all devices.</p>
+    <a href="<%= user ? '/tracker' : '/register' %>" class="btn">Start Tracking</a>
+  </div>
+</body>
+</html>

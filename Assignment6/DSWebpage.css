@@ -1,0 +1,60 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+}
+
+header {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: #0059b3;
+    text-align: center;
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+.banner {
+    background-color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+.about,
+.courses,
+.faculty,
+.contact {
+    background-color: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.card {
+    border: 1px solid gray;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 5px;
+    background-color: #e6f2ff;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+footer {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}

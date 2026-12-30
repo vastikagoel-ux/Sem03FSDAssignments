@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StreakUp - Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav>
+    <div><strong>StreakUp</strong></div>
+    <div><a href="/">Home</a><a href="/tracker">Tracker</a><a href="/dashboard">Dashboard</a><a href="/about">About</a><a href="/logout">Logout</a></div>
+  </nav>
+  <div class="container">
+    <h2>Analytical Dashboard</h2>
+
+    <div class="chart-box">
+      <h3>Weekly Overview (Last 7 Days)</h3>
+      <canvas id="weeklyChart"></canvas>
+    </div>
+
+    <div class="chart-box" style="max-width:400px; margin:auto;">
+      <h3>Monthly Overview (Last 30 Days)</h3>
+      <canvas id="monthlyChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Yearly Overview (Current Year)</h3>
+      <canvas id="yearlyChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    new Chart(document.getElementById('weeklyChart'), {
+      type: 'bar',
+      data: {
+        labels: <%- JSON.stringify(weeklyLabels) %>,
+        datasets: [{ label: 'Habits Completed', data: <%- JSON.stringify(weeklyData) %>, backgroundColor: '#5b21b6' }]
+      }
+    });
+
+    new Chart(document.getElementById('monthlyChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Completed', 'Missed'],
+        datasets: [{ data: [<%= monthlyDone %>, <%= monthlyMissed %>], backgroundColor: ['#16a34a', '#dc2626'] }]
+      }
+    });
+
+    new Chart(document.getElementById('yearlyChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        datasets: [{ label: 'Monthly Completions', data: <%- JSON.stringify(yearlyData) %>, borderColor: '#5b21b6', fill: false }]
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><title>StreakUp - Tracker</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <nav>
+    <div><strong>StreakUp</strong></div>
+    <div>
+      <a href="/">Home</a><a href="/tracker">Tracker</a><a href="/dashboard">Dashboard</a><a href="/about">About</a><a href="/logout">Logout</a>
+    </div>
+  </nav>
+  <div class="container">
+    <h2>Welcome, <%= user %>!</h2>
+    <p>Today's Progress:</p>
+    <div class="progress-bg">
+      <div class="progress-fill" style="width: <%= percent %>%;"><%= percent %>%</div>
+    </div>
+
+    <form action="/habits/add" method="POST" class="inline-form">
+      <input type="text" name="name" placeholder="New habit (e.g., Read 10 pages)" required style="flex:2;">
+      <select name="goal" style="flex:1;">
+        <option value="Daily">Daily</option>
+        <option value="Weekly">Weekly</option>
+      </select>
+      <button type="submit" class="btn" style="margin-top:8px;">Add</button>
+    </form>
+
+    <% habits.forEach(h => { %>
+      <div class="habit-card">
+        <div>
+          <strong><%= h.name %></strong> (<%= h.goal %>) — 🔥 <%= h.streak %> day streak
+          <div class="days">
+            <% last7Days.forEach(d => { %>
+              <div class="day-box <%= h.doneDates.includes(d) ? 'done' : '' %>" title="<%= d %>"></div>
+            <% }) %>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <form action="/habits/toggle/<%= h._id %>" method="POST">
+            <button type="submit" class="btn"><%= h.doneToday ? 'Undo' : 'Mark Done' %></button>
+          </form>
+          <form action="/habits/delete/<%= h._id %>" method="POST">
+            <button type="submit" class="btn btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</body>
+</html>

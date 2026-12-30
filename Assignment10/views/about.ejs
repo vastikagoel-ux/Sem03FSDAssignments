@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>StreakUp - About</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <nav>
+    <div><strong>StreakUp</strong></div>
+    <div>
+      <a href="/">Home</a><a href="/tracker">Tracker</a><a href="/dashboard">Dashboard</a><a href="/about">About</a>
+      <% if (user) { %> <a href="/logout">Logout</a> <% } else { %> <a href="/login">Login</a> <% } %>
+    </div>
+  </nav>
+  <div class="container">
+    <h2>About StreakUp</h2>
+    <p>Created by <strong>Vastika Goel</strong> (Roll No: 2500321540219, CSE-DS - A, ABES Engineering College).</p>
+    <p>StreakUp is a full-stack habit tracking website built with Node.js, Express, MongoDB, EJS, Chart.js, node-cron, and Nodemailer.</p>
+
+    <h2 style="margin-top:30px;">Contact Us</h2>
+    <% if (msg) { %><p class="success"><%= msg %></p><% } %>
+    <form action="/contact" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </div>
+</body>
+</html>
